@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(#ffe4e1, #fff0f5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+#messageBox {
+  position: absolute;
+  top: 20px;
+  background: white;
+  padding: 12px 22px;
+  border-radius: 20px;
+  font-size: 16px;
+  color: #ff1493;
+  display: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* PURE CSS HEART */
+.heart {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: #ff4d6d;
+  transform: rotate(-45deg);
+  animation: floatUp linear infinite;
+  cursor: pointer;
+}
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: #ff4d6d;
+  border-radius: 50%;
+}
+.heart::before {
+  top: -11px;
+  left: 0;
+}
+.heart::after {
+  left: 11px;
+  top: 0;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh) rotate(-45deg); }
+  to { transform: translateY(-60px) rotate(-45deg); }
+}
+
+#endScreen {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,182,193,0.95);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+#endBox {
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  text-align: center;
+  width: 80%;
+  max-width: 320px;
+}
+
+button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 20px;
+  background: #ff69b4;
+  color: white;
+  font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="messageBox"></div>
+
+<div id="endScreen">
+  <div id="endBox">
+    <h2>My Love</h2>
+    <p>
+      No matter how many hearts you catch,<br><br>
+      you already have mine forever.<br><br>
+      I love you endlessly.
+    </p>
+    <button onclick="location.reload()">Play Again</button>
+  </div>
+</div>
+
+<script>
+const messages = [
+  "You are my happiness",
+  "I miss you every moment",
+  "You are my safe place",
+  "I choose you every day",
+  "My heart belongs to you"
+];
+
+let caught = 0;
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+  heart.onclick = () => {
+    showMessage();
+    heart.remove();
+    caught++;
+
+    if (caught === 5) {
+      document.getElementById("endScreen").style.display = "flex";
+    }
+  };
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    if (heart.parentNode) heart.remove();
+  }, 8000);
+}
+
+function showMessage() {
+  const box = document.getElementById("messageBox");
+  box.innerText = messages[Math.floor(Math.random() * messages.length)];
+  box.style.display = "block";
+  setTimeout(() => box.style.display = "none", 2000);
+}
+
+setInterval(createHeart, 900);
+</script>
+
+</body>
+</html>
